@@ -1,0 +1,31 @@
+Anyone can render your posts; the files are public. What only **you** can do is say which website is your
+display. That takes two halves, each signed by the party it speaks for.
+
+**The website's half** is a small file at `/.well-known/polis-projection` that names the polis site. It also
+names the **landing route** polis.pub sends readers to:
+
+::file app/.well-known/polis-projection/route.ts
+
+**The site's half** is a signed record on your polis site naming the website. Make it once the website's file is
+live, from Enhance in the owner app, or from the CLI:
+
+```sh
+polis projection check vdibart.com   # does the website name this site yet?
+polis projection add vdibart.com     # sign the authorisation
+```
+
+Your agent can run the check and add the webhook. Signing the authorisation is the owner's own act, so it
+waits for you.
+
+Once both halves exist, three things change:
+
+- **validate.polis.pub** reports this website as the site's authorised display;
+- **readers can comment and follow** from it (step 7);
+- **polis.pub stops serving the site's post pages** and redirects each one here, to the landing route, with
+  the post's signed source. The route sends the reader on to the post's page on this website, so old links
+  keep working:
+
+::file app/polis/post/route.ts
+
+Removing the authorisation (`polis projection remove`) brings polis.pub's own post pages straight back.
+Nothing is deleted on either side.

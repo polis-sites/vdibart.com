@@ -1,0 +1,51 @@
+# vdibart.com
+
+A website built on a polis site. The writing lives, signed, on
+[vdibart.polis.pub](https://vdibart.polis.pub); this site reads it with the polis SDK and gives it its own shape.
+It's also a tutorial: **[vdibart.com/build](https://vdibart.com/build)** walks through every step, showing this
+repository's own code.
+
+```
+vdibart.polis.pub  ──  plain files (signed posts, index, profile)  ──▶  vdibart.com
+                   ──  a signed webhook on every publish           ──▶  (Next.js on Vercel)
+```
+
+## Run it
+
+```sh
+npm install
+cp .env.example .env.local    # POLIS_SITE is all you need to start
+npm run dev                   # http://localhost:3000
+```
+
+Point `POLIS_SITE` at any polis site and you get that site instead.
+
+## What's where
+
+| Path | What it is |
+|---|---|
+| `lib/polis.ts` | The one place this site meets polis: the reader, its hooks, URL helpers |
+| `lib/markdown.ts` | Markdown → HTML (this site's choice; the SDK has no renderer) |
+| `app/page.tsx` | The front page: posts by year |
+| `app/posts/[date]/[slug]/page.tsx` | A post, with the projection contract every post page carries |
+| `app/tree/page.tsx` | Everything the site publishes (`getIndex()`) |
+| `app/network/page.tsx` | The sites it follows (`getFollowing()`, `at()`) |
+| `app/polis-webhook/route.ts` | The signed publish webhook |
+| `app/polis/refresh/route.ts` | Re-read everything on demand (closed without a secret) |
+| `app/polis/post/route.ts` | Where polis.pub redirects the site's post pages |
+| `app/.well-known/polis-projection/route.ts` | This website's half of "I display vdibart.polis.pub" |
+| `tutorial/` | The tutorial's text; `::file <path>` lines pull in this repo's source at build time |
+
+## Refreshing
+
+- **A new post**: the webhook expires that post's page and the list. Nothing to do.
+- **A design change**: deploy. Every deployment renders every page from the current code.
+- **Everything, now**: `curl -X POST -H "Authorization: Bearer $POLIS_REFRESH_SECRET" https://vdibart.com/polis/refresh`
+
+## The SDK packages (for now)
+
+`@polis-pub/sdk` and `@polis-pub/next` aren't on npm yet, so they're vendored as tarballs in `vendor/` and
+installed from there (`file:` in `package.json`). When they're published, this becomes
+`npm install @polis-pub/sdk @polis-pub/next` and `vendor/` goes away. To take a newer tarball before then,
+replace the file in `vendor/` and remove the two `@polis-pub` entries from `package-lock.json` before
+`npm install`, or npm reinstalls the old one from its lockfile.
