@@ -7,7 +7,7 @@ names the **landing route** polis.pub sends readers to:
 ::file app/.well-known/polis-projection/route.ts
 
 **The site's half** is a signed record on your polis site naming the website. Make it once the website's file is
-live, from Enhance in the owner app, or from the CLI:
+live: in the owner app, **Enhance → Your own website → Add a website**, or from the CLI:
 
 ```sh
 polis projection check vdibart.com   # does the website name this site yet?
@@ -16,6 +16,9 @@ polis projection add vdibart.com     # sign the authorisation
 
 Your agent can run the check and add the webhook. Signing the authorisation is the owner's own act, so it
 waits for you.
+
+To check: `curl -s https://<your website>/.well-known/polis-projection` shows your file, and
+[validate.polis.pub](https://validate.polis.pub) with your domain shows both halves.
 
 Once both halves exist, three things change:
 

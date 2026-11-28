@@ -36,11 +36,42 @@ Point `POLIS_SITE` at any polis site and you get that site instead.
 | `app/.well-known/polis-projection/route.ts` | This website's half of "I display vdibart.polis.pub" |
 | `tutorial/` | The tutorial's text; `::file <path>` lines pull in this repo's source at build time |
 
-## Refreshing
+## Set it up, from nothing to live
 
-- **A new post**: the webhook expires that post's page and the list. Nothing to do.
-- **A design change**: deploy. Every deployment renders every page from the current code.
-- **Everything, now**: `curl -X POST -H "Authorization: Bearer $POLIS_REFRESH_SECRET" https://vdibart.com/polis/refresh`
+1. **Settings.** In Vercel (*Settings → Environment Variables*) and in `.env.local`:
+
+   | Variable | Value |
+   |---|---|
+   | `POLIS_SITE` | `https://vdibart.polis.pub` (your polis site) |
+   | `POLIS_DISPLAY` | `https://vdibart.com` (this website) |
+   | `POLIS_REFRESH_SECRET` | make one: `openssl rand -hex 32`. Mark it *Sensitive* |
+   | `POLIS_WEBHOOK_SECRET` | from step 4. Mark it *Sensitive* |
+
+2. **Deploy**: push to GitHub, import the repo in Vercel, add the domain. Check the confirmation file answers:
+   `curl -s https://vdibart.com/.well-known/polis-projection`
+3. **Authorise the website** on the polis site: owner app **Enhance → Your own website → Add a website**, or
+   `polis projection add vdibart.com`. (An agent can check it first; signing it is the owner's own act.)
+4. **Add the webhook**: **Enhance → Webhooks → Add a webhook**, *When: you post*, sending to
+   `https://vdibart.com/polis-webhook` (or ask your agent: *"notify my website when I post"*). Copy the secret,
+   shown once, into `POLIS_WEBHOOK_SECRET` and redeploy.
+5. **Check**: send a test ping from the webhook's row (*"it answered"*), run the refresh below (expect
+   `{"refreshed":true}`), and look up `vdibart.com` on [validate.polis.pub](https://validate.polis.pub): it should
+   say it is the site's authorised display.
+
+## Keeping it fresh
+
+| You want… | Do this |
+|---|---|
+| a new post to appear | nothing: the webhook expires that post's page and the post list |
+| a design change to appear | deploy: every deployment renders every page from the current code |
+| everything re-read now | the refresh, below |
+
+```sh
+curl -X POST -H "Authorization: Bearer $POLIS_REFRESH_SECRET" https://vdibart.com/polis/refresh
+# 200 {"refreshed":true}  done; the next request for each page renders from fresh files
+# 401                     the secret doesn't match this deployment's
+# 404                     POLIS_REFRESH_SECRET isn't set on this deployment (set it, redeploy)
+```
 
 ## The SDK packages (for now)
 
