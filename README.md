@@ -76,7 +76,8 @@ curl -X POST -H "Authorization: Bearer $POLIS_REFRESH_SECRET" https://vdibart.co
 ## The SDK packages (for now)
 
 `@polis-pub/sdk` and `@polis-pub/next` aren't on npm yet, so they're vendored as tarballs in `vendor/` and
-installed from there (`file:` in `package.json`). When they're published, this becomes
-`npm install @polis-pub/sdk @polis-pub/next` and `vendor/` goes away. To take a newer tarball before then,
-replace the file in `vendor/` and remove the two `@polis-pub` entries from `package-lock.json` before
-`npm install`, or npm reinstalls the old one from its lockfile.
+installed from there (`file:` in `package.json`). Install both in one command
+(`npm install ./vendor/polis-pub-sdk-0.1.0.tgz ./vendor/polis-pub-next-0.1.0.tgz`), so the adapter uses the
+local SDK. When they're published, this becomes `npm install @polis-pub/sdk @polis-pub/next` and `vendor/`
+goes away. To take a newer tarball before then, replace the file in `vendor/` and remove the two `@polis-pub`
+entries from `package-lock.json` before `npm install`, or npm reinstalls the old one from its lockfile.

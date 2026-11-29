@@ -29,9 +29,6 @@
     "@types/react": "19.3.3",
     "typescript": "5.9.3"
   },
-  "overrides": {
-    "@polis-pub/sdk": "$@polis-pub/sdk"
-  },
   "engines": {
     "node": ">=20"
   }
