@@ -31,5 +31,10 @@ Once both halves exist, three things change:
 
 ::file app/polis/post/route.ts
 
+**Moving posts.** You can give a post a new address at any time (`polis republish <post> --path /music/boogie`,
+or the **Address** field when you edit it). It becomes a new signed version there. Every earlier address, on
+polis.pub and here, answers one permanent redirect straight to the new one (`polis.route` does it here), and the
+webhook refreshes both pages. Restructure as often as you like: old links keep working.
+
 Removing the authorisation (`polis projection remove`) brings polis.pub's own post pages straight back.
 Nothing is deleted on either side.
