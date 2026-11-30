@@ -1,7 +1,7 @@
 // The home page: the polis site's posts, newest first, grouped by year.
 // One SDK call (getPosts) reads the site's published index.
 
-import { polis, ourPath, formatDate, SITE, SITE_HOST } from '@/lib/polis';
+import { polis, postHref, formatDate, SITE, SITE_HOST } from '@/lib/polis';
 
 export default async function Home() {
   const [posts, profile] = await Promise.all([polis.getPosts(), polis.getProfile().catch(() => ({}) as Record<string, any>)]);
@@ -47,7 +47,7 @@ export default async function Home() {
           <ul className="posts">
             {list.map((p) => (
               <li key={p.path}>
-                <a href={ourPath(p.url) ?? p.url}>
+                <a href={postHref(p)}>
                   <span className="d">{formatDate(p.published)}</span>
                   <span className="t">{p.title}</span>
                   <span className="m">→</span>

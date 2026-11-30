@@ -4,7 +4,7 @@
 
 import type { Metadata } from 'next';
 import type { Entry } from '@polis-pub/sdk';
-import { polis, ourPath, SITE_HOST } from '@/lib/polis';
+import { polis, postHref, SITE_HOST } from '@/lib/polis';
 
 export const metadata: Metadata = { title: 'The tree', description: `Everything ${SITE_HOST} publishes, as one tree.` };
 
@@ -22,7 +22,7 @@ function label(e: Entry): string {
 }
 
 function href(e: Entry): string {
-  if (e.type === 'post') return ourPath(e.url) ?? e.url;
+  if (e.type === 'post') return postHref(e as unknown as import('@polis-pub/sdk').PostSummary);
   return e.url || e.source;
 }
 

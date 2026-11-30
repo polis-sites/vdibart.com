@@ -1,30 +1,42 @@
-// One post. Read from its signed source on the polis site, rendered here.
+// One post, at its address. Read from its signed source on the polis site,
+// rendered here.
+//
+// polis.pub links to a post at its address on this website, with no
+// redirect: the post's own path when its author chose one
+// (/writing/boogie-woogier), else /posts/<date>/<slug>.html. This catch-all
+// asks polis.route which post a path is (lib/polis.ts maps each post to its
+// path here); an address the post moved away from answers one permanent
+// redirect to where it is now. The site's other pages (/build, /tree, …) are
+// routes of their own and win over this one.
 //
 // THE PROJECTION CONTRACT, which every page showing a post carries:
 //   · a canonical link to this page (this is the authorised display);
 //   · a link to the signed source, and a way to verify it;
 //   · the post's own licence: <link rel="license">, a content-usage signal
 //     for crawlers, and the terms notice, visibly;
-//   · comments addressed by the post's polis address, never this page's.
+//   · comments addressed by the post's signed source, never this page's.
 
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { PolisComments } from '@polis-pub/next/comments';
-import { polis, paramsFor, polisPage, ourPath, formatDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
+import { polis, postHref, formatDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
 import { renderMarkdown } from '@/lib/markdown';
 
-type Params = { date: string; slug: string };
+type Params = { path: string[] };
 
-// Every post is built ahead of time; the webhook refreshes one when it changes.
+// Every post is built ahead of time, at its path; the webhook refreshes one
+// when it changes.
 export async function generateStaticParams(): Promise<Params[]> {
-  return (await polis.getPosts()).map((p) => paramsFor(p.url)).filter((x): x is Params => x !== null);
+  return (await polis.getPosts()).map((p) => ({ path: postHref(p).split('/').filter(Boolean) }));
 }
 
 async function load(params: Promise<Params>) {
-  const { date, slug } = await params;
-  if (!/^\d{8}$/.test(date) || !/^[a-z0-9-]+$/i.test(slug)) notFound();
+  const { path } = await params;
+  const r = await polis.route('/' + path.join('/'));
+  if (!r) notFound();
+  if (r.status === 308) permanentRedirect(r.location);
   try {
-    return await polis.getPost(polisPage(date, slug));
+    return { post: await polis.getPost(r.post), canonical: r.canonical };
   } catch {
     notFound();
   }
@@ -38,17 +50,17 @@ function contentUsage(license: Record<string, string> | null): string | undefine
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const post = await load(params);
+  const { post, canonical } = await load(params);
   const usage = contentUsage(post.license);
   return {
     title: post.title,
-    alternates: { canonical: ourPath(post.url) ?? undefined },
+    alternates: { canonical },
     other: usage ? { 'content-usage': usage } : undefined,
   };
 }
 
 export default async function PostPage({ params }: { params: Promise<Params> }) {
-  const post = await load(params);
+  const { post } = await load(params);
   const [html, all] = await Promise.all([renderMarkdown(post.markdown), polis.getPosts()]);
   const i = all.findIndex((p) => p.path === post.path);
   const newer = i > 0 ? all[i - 1] : null;
@@ -95,7 +107,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <h2>Conversation</h2>
           <span className="eyebrow">reply from your own polis site</span>
         </div>
-        <PolisComments className="widget" author={SITE_HOST} post={post.url} />
+        <PolisComments className="widget" author={SITE_HOST} post={post.source} />
         <p className="elsewhere">
           Comments are published on each reader’s own polis site. The whole conversation is also at{' '}
           <a href={post.url}>{SITE_HOST}</a>.
@@ -104,13 +116,13 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
       <nav className="pager" aria-label="More writing">
         {older && (
-          <a href={ourPath(older.url) ?? older.url}>
+          <a href={postHref(older)}>
             <span className="eyebrow">← Older</span>
             <span className="t">{older.title}</span>
           </a>
         )}
         {newer && (
-          <a className="next" href={ourPath(newer.url) ?? newer.url}>
+          <a className="next" href={postHref(newer)}>
             <span className="eyebrow">Newer →</span>
             <span className="t">{newer.title}</span>
           </a>

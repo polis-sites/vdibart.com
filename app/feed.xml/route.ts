@@ -1,5 +1,5 @@
 // RSS, from the same index the front page reads.
-import { polis, ourPath, DISPLAY, SITE_HOST } from '@/lib/polis';
+import { polis, postHref, DISPLAY, SITE_HOST } from '@/lib/polis';
 
 const esc = (s: string) => s.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!);
 
@@ -9,7 +9,7 @@ export async function GET() {
   const posts = await polis.getPosts();
   const items = posts
     .map((p) => {
-      const link = DISPLAY + (ourPath(p.url) ?? '');
+      const link = DISPLAY + postHref(p);
       return `<item><title>${esc(p.title)}</title><link>${esc(link)}</link><guid isPermaLink="false">${esc(p.source)}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate></item>`;
     })
     .join('');

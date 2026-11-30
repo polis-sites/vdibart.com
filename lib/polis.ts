@@ -5,24 +5,29 @@
 // polisFetch tags each read so the publish webhook (app/polis-webhook) can
 // refresh exactly the pages a new post changes.
 
-import { createPolis, type Post } from '@polis-pub/sdk';
+import { createPolis, type Post, type PostSummary } from '@polis-pub/sdk';
 import { polisFetch } from '@polis-pub/next';
 
 export const SITE = process.env.POLIS_SITE ?? 'https://vdibart.polis.pub';
 export const DISPLAY = process.env.POLIS_DISPLAY ?? 'https://vdibart.com';
 export const SITE_HOST = new URL(SITE).host;
 
-/** A post's address here, from its page on the polis site: /posts/<date>/<slug>, no .html. */
-export function ourPath(polisPage: string): string | null {
-  const m = polisPage.match(/^https:\/\/[^/]+\/posts\/(\d{8})\/([^/?#]+?)(?:\.html)?(?:[?#].*)?$/);
-  return m ? `/posts/${m[1]}/${m[2]}` : null;
-}
+/**
+ * A post's path here, from its address (post.pagePath): the same path, with
+ * no .html. A post its author put at /writing/boogie-woogier is at
+ * /writing/boogie-woogier here; a post at /posts/<date>/<slug>.html is at
+ * /posts/<date>/<slug>, as this website has always had it.
+ */
+const ourPath = (pagePath: string) => pagePath.replace(/\.html$/, '');
 
 export const polis = createPolis({
   site: SITE,
   display: DISPLAY,
   fetch: polisFetch,
   hooks: {
+    // Each post's path here (see ourPath). polis.pub links to a post's
+    // address; polis.route answers both forms with the post, no redirect.
+    resolvePath: (pagePath: string) => ourPath(pagePath),
     // The posts carry their title as a leading "# Title" line; this design
     // sets the title itself, so it comes off the body.
     transformPost(post: Post) {
@@ -33,25 +38,19 @@ export const polis = createPolis({
       }
       return post;
     },
-    // A link to one of the site's own posts goes to that post HERE.
+    // A link to one of the site's own pages goes to the same path HERE, where
+    // a post is at its own path (a post's address without its .html).
     resolveLink(href: string) {
       const abs = href.startsWith('/') ? SITE + href : href;
-      if (abs.startsWith(SITE + '/posts/')) return DISPLAY + (ourPath(abs) ?? '');
-      return abs;
+      if (!abs.startsWith(SITE + '/')) return abs;
+      const [path, rest = ''] = abs.slice(SITE.length).split(/(?=[?#])/);
+      return DISPLAY + ourPath(path) + rest;
     },
   },
 });
 
-/** The route params for a post, from its page on the polis site. */
-export function paramsFor(polisPage: string): { date: string; slug: string } | null {
-  const p = ourPath(polisPage);
-  if (!p) return null;
-  const [, , date, slug] = p.split('/');
-  return { date, slug };
-}
-
-/** The polis site's page for route params (what comments point at). */
-export const polisPage = (date: string, slug: string) => `${SITE}/posts/${date}/${slug}.html`;
+/** A post's path on this website. */
+export const postHref = (post: PostSummary) => polis.websitePath(post);
 
 /** Reading time, at 230 words a minute. */
 export function readingTime(markdown: string): number {

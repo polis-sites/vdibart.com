@@ -27,12 +27,12 @@ Point `POLIS_SITE` at any polis site and you get that site instead.
 | `lib/polis.ts` | The one place this site meets polis: the reader, its hooks, URL helpers |
 | `lib/markdown.ts` | Markdown → HTML (this site's choice; the SDK has no renderer) |
 | `app/page.tsx` | The front page: posts by year |
-| `app/posts/[date]/[slug]/page.tsx` | A post, with the projection contract every post page carries |
+| `app/[...path]/page.tsx` | A post, at its address (`polis.route`), with the projection contract every post page carries |
 | `app/tree/page.tsx` | Everything the site publishes (`getIndex()`) |
 | `app/network/page.tsx` | The sites it follows (`getFollowing()`, `at()`) |
 | `app/polis-webhook/route.ts` | The signed publish webhook |
 | `app/polis/refresh/route.ts` | Re-read everything on demand (closed without a secret) |
-| `app/polis/post/route.ts` | Where polis.pub redirects the site's post pages |
+| `app/polis/post/route.ts` | The landing route, for links that carry only a post's signed source |
 | `app/.well-known/polis-projection/route.ts` | This website's half of "I display vdibart.polis.pub" |
 | `tutorial/` | The tutorial's text; `::file <path>` lines pull in this repo's source at build time |
 

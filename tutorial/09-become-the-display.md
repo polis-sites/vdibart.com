@@ -2,7 +2,7 @@ Anyone can render your posts; the files are public. What only **you** can do is 
 display. That takes two halves, each signed by the party it speaks for.
 
 **The website's half** is a small file at `/.well-known/polis-projection` that names the polis site. It also
-names the **landing route** polis.pub sends readers to:
+names a **landing route** for links that carry only a post's signed source:
 
 ::file app/.well-known/polis-projection/route.ts
 
@@ -24,9 +24,10 @@ Once both halves exist, three things change:
 
 - **validate.polis.pub** reports this website as the site's authorised display;
 - **readers can comment and follow** from it (step 7);
-- **polis.pub stops serving the site's post pages** and redirects each one here, to the landing route, with
-  the post's signed source. The route sends the reader on to the post's page on this website, so old links
-  keep working:
+- **polis.pub stops serving the site's post pages** and answers each with one permanent redirect straight to
+  the post's address here, which the catch-all page from step 4 serves; polis.pub's own links come here
+  directly. Old links that carry only a post's source (`/polis/post?source=…`) still land, through the
+  landing route:
 
 ::file app/polis/post/route.ts
 

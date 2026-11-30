@@ -6,10 +6,10 @@ explains polis and the whole SDK.
 
 ## Rules that keep this site honest
 
-- **Every page showing a post carries the projection contract** (see `app/posts/[date]/[slug]/page.tsx`): a
+- **Every page showing a post carries the projection contract** (see `app/[...path]/page.tsx`): a
   canonical link here, a link to the signed source and to validate.polis.pub, the post's licence (`<link
   rel="license">`, the `content-usage` meta, the visible notice), and comments addressed by the post's
-  **polis** address (`post.url`). Don't drop any of them in a redesign.
+  **signed source** (`post.source`). Don't drop any of them in a redesign.
 - **Post markdown goes through `renderMarkdown`** (sanitised). `renderOwnMarkdown` is for this repo's own
   tutorial text only.
 - **Reads go through `polis` in `lib/polis.ts`**, which uses `polisFetch`, so the webhook and the refresh route
