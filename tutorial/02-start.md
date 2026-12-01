@@ -19,8 +19,8 @@ repository, so the files have to be in it:
 
 ```sh
 mkdir vendor
-cp ~/Downloads/polis-pub-sdk-0.1.0.tgz ~/Downloads/polis-pub-next-0.1.0.tgz vendor/
-npm install ./vendor/polis-pub-sdk-0.1.0.tgz ./vendor/polis-pub-next-0.1.0.tgz
+cp ~/Downloads/polis-pub-sdk-0.2.0.tgz ~/Downloads/polis-pub-next-0.2.0.tgz vendor/
+npm install ./vendor/polis-pub-sdk-0.2.0.tgz ./vendor/polis-pub-next-0.2.0.tgz
 git add vendor package.json package-lock.json
 ```
 
