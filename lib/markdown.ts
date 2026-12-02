@@ -3,6 +3,14 @@
 // unified with GFM (tables, footnotes, strikethrough), heading ids for
 // anchors, and a sanitizer: the posts are the owner's, but a renderer that
 // passes raw HTML through is one bad paste away from running script here.
+//
+// Raw HTML in a post is parsed (rehype-raw) and then sanitized, so a post's
+// links, including an action link (<a class="action">, polis's one content
+// class, drawn as a button: see .prose a.action), survive. What sanitizing
+// removes: script, style attributes, event handlers, any class but "action"
+// on a link. An author's own id or name never reaches the page (they could
+// shadow globals the page's scripts read); heading ids come from rehype-slug,
+// which runs after the sanitizer, and footnote ids from GFM.
 
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
@@ -13,12 +21,21 @@ import rehypeSlug from 'rehype-slug';
 import rehypeSanitize, { defaultSchema, type Options as SanitizeSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 
+const anywhere = (defaultSchema.attributes?.['*'] ?? []).filter((a) => a !== 'id' && a !== 'name');
+
 const schema: SanitizeSchema = {
   ...defaultSchema,
-  // Keep heading ids (rehype-slug) without the sanitizer's "user-content-" prefix.
+  // Ids are added after sanitizing (rehype-slug) or are GFM's own footnote ids,
+  // so there is nothing to prefix.
   clobberPrefix: '',
+  clobber: [],
   attributes: {
     ...defaultSchema.attributes,
+    '*': [...anywhere, ['id', /^(user-content-fn|footnote-label$)/]],
+    a: [
+      ...(defaultSchema.attributes?.a ?? []).filter((a) => !(Array.isArray(a) && a[0] === 'className')),
+      ['className', 'data-footnote-backref', 'action'],
+    ],
     code: [...(defaultSchema.attributes?.code ?? []), ['className', /^language-./]],
   },
 };
@@ -26,9 +43,10 @@ const schema: SanitizeSchema = {
 const pipeline = unified()
   .use(remarkParse)
   .use(remarkGfm)
-  .use(remarkRehype)
-  .use(rehypeSlug)
+  .use(remarkRehype, { allowDangerousHtml: true })
+  .use(rehypeRaw)
   .use(rehypeSanitize, schema)
+  .use(rehypeSlug)
   .use(rehypeStringify);
 
 export async function renderMarkdown(markdown: string): Promise<string> {
