@@ -27,5 +27,14 @@ Three ideas carry the whole thing, and the steps take them in order:
 2. **React**: polis tells the website when something changes, and readers act from it (steps 7–8).
 3. **Prove**: the site and the website each sign half of "this is my display" (step 9).
 
+This is what "you own what you write" means on polis, and this website is the fourth part of it:
+
+1. **It's signed with your key**, so it's provably yours wherever a copy ends up.
+2. **You can take it with you**: download your whole site, and it runs anywhere.
+3. **Anything you build can read it**: your posts are published as plain files, with no API key and no
+   permission needed.
+4. **You can show it anywhere, and prove the real copy is yours**: your own website can display it, authorised
+   by you and witnessed independently.
+
 ⚠️ A projection proves which copy the author authorised. It doesn't stop anyone copying what you publish, and
 nothing here claims it does.
