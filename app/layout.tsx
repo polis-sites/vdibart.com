@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(DISPLAY),
   title: { default: 'vdibart', template: '%s · vdibart' },
   description: 'Writing on the open web, signed on vdibart.polis.pub and shown here. Also: how this website was built on polis.',
-  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
+  alternates: { types: { 'application/atom+xml': '/feed.xml' } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
