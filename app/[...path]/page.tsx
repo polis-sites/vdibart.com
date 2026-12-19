@@ -54,7 +54,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const usage = contentUsage(post.license);
   return {
     title: post.title,
-    alternates: { canonical },
+    // Page metadata replaces the layout's alternates, so the feed is named again.
+    alternates: { canonical, types: { 'application/atom+xml': '/feed.xml' } },
     other: usage ? { 'content-usage': usage } : undefined,
   };
 }
