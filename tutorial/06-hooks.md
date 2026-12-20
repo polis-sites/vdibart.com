@@ -1,4 +1,4 @@
-Three hooks shape what the SDK gives you, without forking it. They live in `createPolis({ hooks })`, so
+Four hooks shape what the SDK gives you, without forking it. They live in `createPolis({ hooks })`, so
 every page gets the same answer:
 
 - **`transformPost(post)`** changes a post before any page sees it. These posts start with a `# Title` line,

@@ -1,6 +1,6 @@
 // This website's half of the projection: "I display vdibart.polis.pub, and
-// its redirected post pages land at /polis/post." The site signs the other
-// half (`polis projection add vdibart.com`, or ask its agent). Together they
+// a link carrying only a post's source lands at /polis/post." The site's owner
+// signs the other half (`polis projection add vdibart.com`). Together they
 // make this provably the display the author authorised.
 import { polis } from '@/lib/polis';
 

@@ -4,7 +4,7 @@ changed:
 
 ::file lib/polis.ts
 
-The two hooks in there are step 6's subject; skip them for now. The front page is then one call,
+The hooks in there are step 6's subject; skip them for now. The front page is then one call,
 `polis.getPosts()`, which reads the site's index (`content/pub.polis.core/index.jsonl`) and returns its posts
 newest first: title, date, the post's page on the polis site (`url`), and its signed source (`source`).
 

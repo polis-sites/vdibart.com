@@ -3,7 +3,8 @@
 // Everything below reads vdibart.polis.pub's own published files: its index,
 // its signed markdown, its profile, its follow list. No API key, no account.
 // polisFetch tags each read so the publish webhook (app/polis-webhook) can
-// refresh exactly the pages a new post changes.
+// refresh exactly the pages a new post changes. What it reads from other
+// people's sites (polis.at) it asks for again after an hour.
 
 import { createPolis, type Post, type PostSummary } from '@polis-pub/sdk';
 import { polisFetch } from '@polis-pub/next';
@@ -52,13 +53,14 @@ const options = {
 export const polis = createPolis(options);
 
 /**
- * The same reader for other people's sites. No webhook tells this website when
- * they post, so what it read is asked for again after an hour.
+ * The site's follow list, asked for again after an hour: the webhook announces
+ * posts, not follows, so nothing else would refresh it.
  */
-export const network = createPolis({
-  ...options,
-  fetch: (input: RequestInfo | URL, init?: RequestInit) => polisFetch(input, { ...init, next: { revalidate: 3600 } }),
-});
+export const getFollowing = () =>
+  createPolis({
+    ...options,
+    fetch: (input: RequestInfo | URL, init?: RequestInit) => polisFetch(input, { ...init, next: { revalidate: 3600 } }),
+  }).getFollowing();
 
 /** A post's path on this website. */
 export const postHref = (post: PostSummary) => polis.websitePath(post);

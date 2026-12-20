@@ -7,8 +7,10 @@ form that posts to you: it acts on the reader's own site, with the reader's own 
 ```tsx
 import { PolisComments } from '@polis-pub/next/comments';
 
-<PolisComments className="widget" author="vdibart.polis.pub" post={post.url} />
+<PolisComments className="widget" author="vdibart.polis.pub" post={post.source} />
 ```
+
+`post` is the post's **signed source**, as the contract in step 4 asks.
 
 A reader connects once per website; their site asks them, and the token it issues works **only on your
 website's origin**, and only to comment, follow and unfollow. Style the widget with CSS custom properties and

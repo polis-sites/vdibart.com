@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter_Tight, Newsreader, JetBrains_Mono } from 'next/font/google';
+import { relMe } from '@polis-pub/sdk';
 import { Nav } from '@/components/Nav';
 import { DISPLAY, SITE, SITE_HOST } from '@/lib/polis';
 import './globals.css';
@@ -18,6 +19,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${ui.variable} ${read.variable} ${mono.variable}`}>
+      <head>
+        {/* The polis site's pages link here with rel="me"; this is the link back. */}
+        <link {...relMe(SITE)} />
+      </head>
       <body>
         <header className="site-head">
           <div className="wrap">

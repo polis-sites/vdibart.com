@@ -16,6 +16,7 @@ tree.byType;         // every type, including ones this SDK version doesn't know
 "every post tagged *drop-2*" or "my last five replies" costs exactly the reads it needs:
 
 ```ts
+const shelf = [];
 for await (const node of polis.walk({ types: ['comment'] })) {
   const reply = await node.load();      // parsed: frontmatter, markdown, inReplyTo
   if (shelf.push(reply) >= 5) break;
@@ -32,8 +33,9 @@ for (const f of await polis.getFollowing()) {
 ```
 
 This site's [tree page](/tree) draws `getIndex()` as a literal tree, and its [network page](/network) is
-`getFollowing()` plus `at()`. It uses a second reader, `network` in `lib/polis.ts`: no webhook tells this website
-when somebody else posts, so that reader asks again after an hour.
+`getFollowing()` plus `at()`. No webhook tells this website when somebody else posts, so `polisFetch` asks
+their sites again after an hour (`createPolisFetch({ others: 600 })` makes it ten minutes). Your own follow list needs
+the same, because your webhook announces posts, not follows: that's the small `getFollowing` in `lib/polis.ts`.
 
 ::file app/tree/page.tsx
 

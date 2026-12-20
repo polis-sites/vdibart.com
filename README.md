@@ -27,12 +27,12 @@ become yours. The name and the words around them are this site's design: change 
 
 | Path | What it is |
 |---|---|
-| `lib/polis.ts` | The polis readers every page uses, their hooks, URL helpers |
+| `lib/polis.ts` | The polis reader every page uses, its hooks, URL helpers |
 | `lib/markdown.ts` | Markdown → HTML (this site's choice; the SDK has no renderer) |
 | `app/page.tsx` | The front page: posts by year |
 | `app/[...path]/page.tsx` | A post, at its address (`polis.route`), with the projection contract every post page carries |
 | `app/tree/page.tsx` | Everything the site publishes (`getIndex()`) |
-| `app/network/page.tsx` | The sites it follows (`getFollowing()`, `at()`) |
+| `app/network/page.tsx` | The sites it follows (`getFollowing()`, `polis.at()`) |
 | `app/feed.xml/route.ts` | The polis site's own feed, served here |
 | `app/sitemap.ts` | The sitemap |
 | `app/build/` | The tutorial's pages |
@@ -69,7 +69,7 @@ become yours. The name and the words around them are this site's design: change 
 | You want… | Do this |
 |---|---|
 | a new post to appear | nothing: the webhook expires that post's page and the post list |
-| other sites' new posts on the network page | nothing: it reads them again after an hour |
+| a new follow, or other sites' new posts, on the network page | nothing: it reads them again after an hour |
 | a design change to appear | deploy: every deployment renders every page from the current code |
 | everything re-read now | the refresh, below |
 
@@ -80,16 +80,17 @@ curl -X POST -H "Authorization: Bearer $POLIS_REFRESH_SECRET" https://vdibart.co
 # 404                     POLIS_REFRESH_SECRET isn't set on this deployment (set it, redeploy)
 ```
 
-## The SDK packages (for now)
+## The SDK packages
 
-`@polis-pub/sdk` and `@polis-pub/next` aren't on npm yet, so they're vendored as tarballs in `vendor/` and
-installed from there (`file:` in `package.json`). Install both in one command
-(`npm install ./vendor/polis-pub-sdk-0.2.0.tgz ./vendor/polis-pub-next-0.2.0.tgz`), so the adapter uses the
-local SDK. When they're published, this becomes `npm install @polis-pub/sdk @polis-pub/next` and `vendor/`
-goes away. To take a newer tarball before then, replace the file in `vendor/` and remove the two `@polis-pub`
-entries from `package-lock.json` before `npm install`, or npm reinstalls the old one from its lockfile.
+[`@polis-pub/sdk`](https://www.npmjs.com/package/@polis-pub/sdk) and
+[`@polis-pub/next`](https://www.npmjs.com/package/@polis-pub/next) come from npm, at the exact versions in
+`package.json`. To move to newer ones, update both together:
+
+```sh
+npm install --save-exact @polis-pub/sdk@latest @polis-pub/next@latest
+```
 
 ## Licence
 
 Copyright 2026 Vincent DiBartolo. This repository's code and tutorial are under the
-[Apache License 2.0](LICENSE): use them in your own site. The archives in `vendor/` carry their own licence.
+[Apache License 2.0](LICENSE): use them in your own site.

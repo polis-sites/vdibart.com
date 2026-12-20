@@ -17,6 +17,16 @@ polis projection add vdibart.com     # sign the authorisation
 Your agent can run the check and add the webhook. Signing the authorisation is the owner's own act, so it
 waits for you.
 
+**A link back.** Once authorised, your polis site's pages link your website with `rel="me"`. Put the matching link in your own pages'
+head, and the two are shown to be one person's from both ends. The SDK makes it, and this site has it in
+`app/layout.tsx`:
+
+```tsx
+import { relMe } from '@polis-pub/sdk';
+
+<link {...relMe('https://vdibart.polis.pub')} />
+```
+
 To check: `curl -s https://<your website>/.well-known/polis-projection` shows your file, and
 [validate.polis.pub](https://validate.polis.pub) with your domain shows both halves.
 

@@ -2,7 +2,7 @@
 
 export const STEPS = [
   { slug: 'what-you-are-building', title: 'What you’re building', summary: 'A website on a polis site: the source stays yours, the shape is up to you.' },
-  { slug: 'start', title: 'Start the app', summary: 'A Next.js app, two packages, three settings.' },
+  { slug: 'start', title: 'Start the app', summary: 'A Next.js app, two packages, four settings.' },
   { slug: 'read-the-posts', title: 'Read the posts', summary: 'One reader for the whole site, and a front page from its index.' },
   { slug: 'render-a-post', title: 'Render a post', summary: 'Signed markdown in, your HTML out, and the contract every post page carries.' },
   { slug: 'walk-the-tree', title: 'Walk the tree', summary: 'Everything a site publishes, by type, and the sites it follows. Shape it any way you like.' },

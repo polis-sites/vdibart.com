@@ -41,3 +41,6 @@ curl -X POST -H "Authorization: Bearer $POLIS_REFRESH_SECRET" https://vdibart.co
 | `404` | `POLIS_REFRESH_SECRET` isn't set on this deployment |
 
 Keep the secret out of the repository and out of browser code.
+
+**What none of these announce:** a new follow, or a post on somebody else's site. This website asks for those again
+after an hour (step 5).

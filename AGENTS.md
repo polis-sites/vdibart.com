@@ -12,8 +12,8 @@ explains polis and the whole SDK.
   **signed source** (`post.source`). Don't drop any of them in a redesign.
 - **Post markdown goes through `renderMarkdown`** (sanitised). `renderOwnMarkdown` is for this repo's own
   tutorial text only.
-- **Reads go through `polis` in `lib/polis.ts`** (`network` for other people's sites), which uses `polisFetch`, so the webhook and the refresh route
-  can expire them. A bare `fetch` of the polis site would never refresh.
+- **Reads go through `polis` in `lib/polis.ts`** (`polis.at(site)` for other people's sites), which uses
+  `polisFetch`, so the webhook and the refresh route can expire them. A bare `fetch` of the polis site would never refresh.
 - **Hooks change what is shown, never what was signed.** `post.raw` and `post.source` stay the author's.
 - **No polis token in browser code**, and nothing from polis is ever served as script.
 - **The tutorial shows real files.** `tutorial/NN-*.md` pulls code in with `::file <path>`; if you rename a

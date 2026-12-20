@@ -2,6 +2,10 @@
 markdown with its images and internal links already resolved for your website. It never gives you HTML. You
 render the markdown yourself, so the design is entirely yours. This site uses `unified`, with a sanitizer:
 
+```sh
+npm install unified remark-parse remark-gfm remark-rehype rehype-raw rehype-sanitize rehype-slug rehype-stringify
+```
+
 ::file lib/markdown.ts
 
 The post page then does four things every page showing a post must do. They are polis's **projection
