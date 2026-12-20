@@ -81,3 +81,8 @@ installed from there (`file:` in `package.json`). Install both in one command
 local SDK. When they're published, this becomes `npm install @polis-pub/sdk @polis-pub/next` and `vendor/`
 goes away. To take a newer tarball before then, replace the file in `vendor/` and remove the two `@polis-pub`
 entries from `package-lock.json` before `npm install`, or npm reinstalls the old one from its lockfile.
+
+## Licence
+
+Copyright 2026 Vincent DiBartolo. This repository's code and tutorial are under the
+[Apache License 2.0](LICENSE): use them in your own site. The archives in `vendor/` carry their own licence.

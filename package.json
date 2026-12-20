@@ -2,6 +2,7 @@
   "name": "vdibart.com",
   "private": true,
   "description": "vdibart.com: a website built on a polis site (vdibart.polis.pub) with the polis SDK, and a tutorial for building your own.",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "next dev",
