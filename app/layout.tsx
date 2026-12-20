@@ -39,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </span>
             <span>
               <a href="/build">How this site works</a> · <a href="/feed.xml">RSS</a> ·{' '}
+              <a href="https://github.com/vdibart/vdibart.com">GitHub</a> ·{' '}
               <a href={`https://validate.polis.pub/?url=${encodeURIComponent(DISPLAY)}`}>Verify this display</a>
             </span>
           </div>
