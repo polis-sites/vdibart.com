@@ -14,22 +14,28 @@ vdibart.polis.pub  ──  plain files (signed posts, index, profile)  ──▶
 
 ```sh
 npm install
-cp .env.example .env.local    # POLIS_SITE is all you need to start
+cp .env.example .env.local    # runs as it is, showing vdibart.polis.pub
 npm run dev                   # http://localhost:3000
 ```
 
-Point `POLIS_SITE` at any polis site and you get that site instead.
+To show your own polis site, change two settings in `.env.local`: `POLIS_SITE` to your site, and `POLIS_DISPLAY` to this
+website's address (`http://localhost:3000` while you're trying it). The posts, the tree, the network and the feed
+become yours. The name and the words around them are this site's design: change them in `app/layout.tsx` and
+`app/page.tsx`.
 
 ## What's where
 
 | Path | What it is |
 |---|---|
-| `lib/polis.ts` | The one place this site meets polis: the reader, its hooks, URL helpers |
+| `lib/polis.ts` | The polis readers every page uses, their hooks, URL helpers |
 | `lib/markdown.ts` | Markdown → HTML (this site's choice; the SDK has no renderer) |
 | `app/page.tsx` | The front page: posts by year |
 | `app/[...path]/page.tsx` | A post, at its address (`polis.route`), with the projection contract every post page carries |
 | `app/tree/page.tsx` | Everything the site publishes (`getIndex()`) |
 | `app/network/page.tsx` | The sites it follows (`getFollowing()`, `at()`) |
+| `app/feed.xml/route.ts` | The polis site's own feed, served here |
+| `app/sitemap.ts` | The sitemap |
+| `app/build/` | The tutorial's pages |
 | `app/polis-webhook/route.ts` | The signed publish webhook |
 | `app/polis/refresh/route.ts` | Re-read everything on demand (closed without a secret) |
 | `app/polis/post/route.ts` | The landing route, for links that carry only a post's signed source |
@@ -63,6 +69,7 @@ Point `POLIS_SITE` at any polis site and you get that site instead.
 | You want… | Do this |
 |---|---|
 | a new post to appear | nothing: the webhook expires that post's page and the post list |
+| other sites' new posts on the network page | nothing: it reads them again after an hour |
 | a design change to appear | deploy: every deployment renders every page from the current code |
 | everything re-read now | the refresh, below |
 

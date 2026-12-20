@@ -1,4 +1,4 @@
-// The one place this website meets polis.
+// Where this website's pages meet polis: the reader, its hooks and URL helpers.
 //
 // Everything below reads vdibart.polis.pub's own published files: its index,
 // its signed markdown, its profile, its follow list. No API key, no account.
@@ -20,7 +20,7 @@ export const SITE_HOST = new URL(SITE).host;
  */
 const ourPath = (pagePath: string) => pagePath.replace(/\.html$/, '');
 
-export const polis = createPolis({
+const options = {
   site: SITE,
   display: DISPLAY,
   fetch: polisFetch,
@@ -47,6 +47,17 @@ export const polis = createPolis({
       return DISPLAY + ourPath(path) + rest;
     },
   },
+};
+
+export const polis = createPolis(options);
+
+/**
+ * The same reader for other people's sites. No webhook tells this website when
+ * they post, so what it read is asked for again after an hour.
+ */
+export const network = createPolis({
+  ...options,
+  fetch: (input: RequestInfo | URL, init?: RequestInit) => polisFetch(input, { ...init, next: { revalidate: 3600 } }),
 });
 
 /** A post's path on this website. */

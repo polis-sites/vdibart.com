@@ -32,7 +32,8 @@ for (const f of await polis.getFollowing()) {
 ```
 
 This site's [tree page](/tree) draws `getIndex()` as a literal tree, and its [network page](/network) is
-`getFollowing()` plus `at()`:
+`getFollowing()` plus `at()`. It uses a second reader, `network` in `lib/polis.ts`: no webhook tells this website
+when somebody else posts, so that reader asks again after an hour.
 
 ::file app/tree/page.tsx
 

@@ -12,7 +12,7 @@ explains polis and the whole SDK.
   **signed source** (`post.source`). Don't drop any of them in a redesign.
 - **Post markdown goes through `renderMarkdown`** (sanitised). `renderOwnMarkdown` is for this repo's own
   tutorial text only.
-- **Reads go through `polis` in `lib/polis.ts`**, which uses `polisFetch`, so the webhook and the refresh route
+- **Reads go through `polis` in `lib/polis.ts`** (`network` for other people's sites), which uses `polisFetch`, so the webhook and the refresh route
   can expire them. A bare `fetch` of the polis site would never refresh.
 - **Hooks change what is shown, never what was signed.** `post.raw` and `post.source` stay the author's.
 - **No polis token in browser code**, and nothing from polis is ever served as script.
@@ -22,3 +22,13 @@ explains polis and the whole SDK.
 ## Commands
 
 `npm run dev` · `npm run build` · `npm run typecheck`
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

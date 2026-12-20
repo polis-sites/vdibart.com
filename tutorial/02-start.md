@@ -22,7 +22,8 @@ Copy `.env.example` to `.env.local` for local work, and set the same values in V
 
 ::file .env.example
 
-`POLIS_SITE` is the only one you need to start. The refresh secret is one you make yourself
+To start, set `POLIS_SITE` to your polis site and `POLIS_DISPLAY` to this website's address
+(`http://localhost:3000` until you deploy). The refresh secret is one you make yourself
 (`openssl rand -hex 32`); the webhook secret comes in step 8, when you add the webhook.
 
 <div class="callout"><strong>Using an AI assistant?</strong> Point it at

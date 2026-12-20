@@ -1,23 +1,24 @@
 // The network: the sites vdibart.polis.pub follows, and what each wrote last.
-// getFollowing() reads the site's signed follow list; polis.at(site) is the
+// getFollowing() reads the site's signed follow list; network.at(site) is the
 // same reader on another site. Content trees, plural.
 
 import type { Metadata } from 'next';
-import { polis, formatDate, SITE_HOST } from '@/lib/polis';
+import { network, formatDate, SITE_HOST } from '@/lib/polis';
 
 export const metadata: Metadata = { title: 'Network', description: `The polis sites ${SITE_HOST} follows.` };
 
 // Rebuilt at most hourly: these are other people's sites, with no webhook here.
+// The reader (lib/polis.ts) asks for their files again on the same schedule.
 export const revalidate = 3600;
 
 const SHOWN = 12;
 
 export default async function Network() {
-  const following = (await polis.getFollowing()).filter((f) => !/^https:\/\/discover\./.test(f.url));
+  const following = (await network.getFollowing()).filter((f) => !/^https:\/\/discover\./.test(f.url));
   const sites = await Promise.all(
     following.slice(0, SHOWN).map(async (f) => {
       try {
-        return { url: f.url, posts: (await polis.at(f.url).getPosts()).slice(0, 3) };
+        return { url: f.url, posts: (await network.at(f.url).getPosts()).slice(0, 3) };
       } catch {
         return { url: f.url, posts: null };
       }
@@ -27,7 +28,7 @@ export default async function Network() {
   return (
     <div className="page">
       <header className="page-head">
-        <span className="eyebrow">polis.getFollowing() · polis.at(site)</span>
+        <span className="eyebrow">network.getFollowing() · network.at(site)</span>
         <h1>Network</h1>
         <p>
           Who {SITE_HOST} follows, from its signed follow list, and the latest from each, read straight from their own
