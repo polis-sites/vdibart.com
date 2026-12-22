@@ -195,16 +195,23 @@ code, pre, kbd, .tree, .circuit { font-variant-ligatures: none; font-feature-set
 .provenance dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
 .provenance .terms { padding: 12px 18px 14px; border-top: 1px solid var(--line); font: 13px/1.55 var(--font-ui); color: var(--muted); }
 
-.conversation { max-width: var(--measure); margin: 64px auto 0; }
+/* --reply-ink: the text colour, under a name .widget can use while it changes --ink. */
+.conversation { --reply-ink: var(--ink); max-width: var(--measure); margin: 64px auto 0; }
 .conversation .section-head { margin-top: 0; }
 .widget {
   margin-top: 18px;
-  /* polis's widget takes its look from these (see @polis-pub/sdk's AGENTS.md). */
-  --text: var(--ink);
-  --site-text: var(--ink);
+  /* polis's widget takes its look from these (every one it reads is listed in @polis-pub/sdk's AGENTS.md).
+     --surface and --font-ui are already this site's own names, so they inherit. */
+  --text: var(--reply-ink);
+  --text-soft: var(--ink-soft);
+  --text-muted: var(--muted);
+  --chip: var(--surface);
+  --site-text: var(--reply-ink);
   --site-mid: var(--muted);
-  /* --surface and --font-ui are already this site's own names, so they inherit. */
+  --accent-2: var(--trace);
   --font-content: var(--font-read);
+  /* A hovered button is filled with --site-text and writes in --ink, which here is the page's own text colour. */
+  --ink: var(--bg);
 }
 .widget::part(go), .widget::part(fol) { border-radius: 4px; }
 .elsewhere { margin-top: 14px; font: 13px/1.5 var(--font-ui); color: var(--muted); }

@@ -18,12 +18,17 @@ website's origin**, and only to comment, follow and unfollow. Style the widget w
 
 ```css
 .widget {
-  --text: var(--ink);
-  --site-mid: var(--muted);
+  --text: #dde6f3;       /* what the reader types */
+  --chip: #0c1222;       /* the box behind it: set the two together */
+  --text-muted: #6f7f97; /* labels and notes */
+  --site-text: #dde6f3;  /* the buttons' words */
+  --site-mid: #6f7f97;   /* and their border */
   --font-content: var(--font-read);
 }
 .widget::part(go) { border-radius: 4px; }
 ```
+
+The SDK's `AGENTS.md` lists every token the widget reads.
 
 There are three levels of control, so pick the one you need:
 
