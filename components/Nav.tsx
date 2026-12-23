@@ -9,7 +9,7 @@ const LINKS = [
   { href: '/build', label: 'How it’s built', match: (p: string) => p.startsWith('/build') },
 ];
 
-const SOURCE = 'https://github.com/vdibart/vdibart.com';
+const SOURCE = 'https://github.com/polis-sites/vdibart.com';
 
 export function Nav() {
   const path = usePathname() ?? '/';

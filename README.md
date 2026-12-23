@@ -1,9 +1,16 @@
 # vdibart.com
 
-A website built on a polis site. The writing lives, signed, on
-[vdibart.polis.pub](https://vdibart.polis.pub); this site reads it with the polis SDK and gives it its own shape.
-It's also a tutorial: **[vdibart.com/build](https://vdibart.com/build)** walks through every step, showing this
-repository's own code.
+**[vdibart.com](https://vdibart.com)** is a personal website built on a [polis](https://polis.pub) site, and a worked
+example you can copy.
+
+polis is open-source software for publishing on your own domain: every post is a plain file, signed with its author's
+key. The writing here lives, signed, on [vdibart.polis.pub](https://vdibart.polis.pub). This site reads it with the
+[polis SDK](https://www.npmjs.com/package/@polis-pub/sdk) and gives it its own design, and each post still links to its
+signed source, so a reader can check it.
+
+**[vdibart.com/build](https://vdibart.com/build)** is a tutorial that walks through every step, showing this
+repository's own code. The shorter version is the guide
+[Your own website](https://github.com/polis-sites/polis/blob/main/docs/general/guides/your-own-website.md).
 
 ```
 vdibart.polis.pub  ──  plain files (signed posts, index, profile)  ──▶  vdibart.com
@@ -11,6 +18,8 @@ vdibart.polis.pub  ──  plain files (signed posts, index, profile)  ──▶
 ```
 
 ## Run it
+
+You need Node 20.9 or newer.
 
 ```sh
 npm install

@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ step: str
   return s ? { title: s.title, description: s.summary } : {};
 }
 
-const REPO = 'https://github.com/vdibart/vdibart.com/blob/main/';
+const REPO = 'https://github.com/polis-sites/vdibart.com/blob/main/';
 
 export default async function Lesson({ params }: { params: Promise<{ step: string }> }) {
   const loaded = await loadStep((await params).step);
