@@ -19,6 +19,7 @@
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PolisComments } from '@polis-pub/next/comments';
+import { CommentList } from '@/components/CommentList';
 import { polis, postHref, formatDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
 import { renderMarkdown } from '@/lib/markdown';
 
@@ -108,6 +109,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <h2>Conversation</h2>
           <span className="eyebrow">reply from your own polis site</span>
         </div>
+        <CommentList post={post} />
         <PolisComments className="widget" author={SITE_HOST} post={post.source} />
         <p className="elsewhere">
           Comments are published on each reader’s own polis site. The whole conversation is also at{' '}

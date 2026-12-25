@@ -198,6 +198,18 @@ code, pre, kbd, .tree, .circuit { font-variant-ligatures: none; font-feature-set
 /* --reply-ink: the text colour, under a name .widget can use while it changes --ink. */
 .conversation { --reply-ink: var(--ink); max-width: var(--measure); margin: 64px auto 0; }
 .conversation .section-head { margin-top: 0; }
+.comments { list-style: none; margin: 18px 0 0; padding: 0; }
+.comments li { padding: 16px 0; border-top: 1px solid var(--line); }
+.comments li:first-child { border-top: 0; padding-top: 0; }
+.comments .by { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font: 500 14px/1.5 var(--font-ui); }
+.comments .by a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.comments .by a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.comments .by .when { font-weight: 400; font-size: 13px; color: var(--muted); }
+.comments .words { margin-top: 6px; font: 400 17px/1.6 var(--font-read); color: var(--ink-soft); overflow-wrap: anywhere; }
+.comments .words > :first-child { margin-top: 0; }
+.comments .words > :last-child { margin-bottom: 0; }
+.comments .words a { color: var(--ink); }
+.comments .words pre { overflow-x: auto; }
 .widget {
   margin-top: 18px;
   /* polis's widget takes its look from these (every one it reads is listed in @polis-pub/sdk's AGENTS.md).

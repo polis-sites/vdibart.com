@@ -12,6 +12,14 @@ import { PolisComments } from '@polis-pub/next/comments';
 
 `post` is the post's **signed source**, as the contract in step 4 asks.
 
+The widget is the place to **reply**; it doesn't list what others already wrote. `polis.getComments(post)` gives you
+those, and you draw them your way. This website does it on the server, above the reply box:
+
+::file components/CommentList.tsx
+
+⚠️ These are other people's words, so sanitise their HTML as this does. No webhook announces a new comment, so with
+`polisFetch` the list can be up to an hour old.
+
 A reader connects once per website; their site asks them, and the token it issues works **only on your
 website's origin**, and only to comment, follow and unfollow. Style the widget with CSS custom properties and
 `::part()`:

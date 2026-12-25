@@ -53,6 +53,24 @@ export async function renderMarkdown(markdown: string): Promise<string> {
   return String(await pipeline.process(markdown));
 }
 
+// A comment's words, already HTML and written by somebody else: basic formatting
+// and web links only. No images, no classes, no ids, and every link nofollow.
+const comment = unified()
+  .use(rehypeRaw)
+  .use(rehypeSanitize, {
+    tagNames: ['p', 'br', 'em', 'strong', 'del', 'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'a'],
+    attributes: { a: ['href', ['rel', 'nofollow ugc']] },
+    required: { a: { rel: 'nofollow ugc' } },
+    protocols: { href: ['http', 'https', 'mailto'] },
+    strip: ['script', 'style'],
+  } satisfies SanitizeSchema)
+  .use(rehypeStringify);
+
+export async function renderCommentHTML(html: string): Promise<string> {
+  const tree = await comment.run({ type: 'root', children: [{ type: 'raw', value: html }] });
+  return comment.stringify(tree);
+}
+
 // This site's own pages (the tutorial) may use a little HTML. Never for posts.
 const trusted = unified()
   .use(remarkParse)
