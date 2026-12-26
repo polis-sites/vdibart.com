@@ -13,8 +13,9 @@ contract**:
 
 - a **canonical link** to this page, because this is the display the author authorised;
 - a link to the **signed source**, and a way to **verify** it (validate.polis.pub);
-- the post's own **licence**: `<link rel="license">`, the `content-usage` signal for crawlers, and the terms
-  notice, visibly (`polis.licenseNotice(post)`);
+- the post's own **licence**: `<link rel="license">`, the `content-usage` signal for crawlers, and its terms
+  where a reader can find them. `polis.licenseNotice(post)` gives a one-line notice; this site says the same terms in
+  plain words (`lib/terms.ts`) and links to the full ones;
 - **comments addressed by the post's signed source** (`post.source`), never this page's, so the conversation is
   the same one wherever the post appears.
 

@@ -141,7 +141,7 @@ code,pre,.tree{font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga'
 .signed[open] summary span::after{transform:translateY(2px) rotate(225deg)}
 .signed summary:hover span{text-decoration:underline;text-decoration-thickness:2px}
 .signed p{margin:4px 0 18px}
-.terms{margin:16px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere}
+.signed h3{font-size:18px;margin-top:26px}
 .signed dl{margin:22px 0 24px;font-size:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;overflow-wrap:anywhere}
 .signed dt{font-weight:600}.signed dd{margin:0}
 /* the ribbon runs straight into this: it widens to become the conversation */

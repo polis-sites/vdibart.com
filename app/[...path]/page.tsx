@@ -13,7 +13,8 @@
 //   · a canonical link to this page (this is the authorised display);
 //   · a link to the signed source, and a way to verify it;
 //   · the post's own licence: <link rel="license">, a content-usage signal
-//     for crawlers, and the terms notice, visibly;
+//     for crawlers, and its terms in plain words, linked to the full ones,
+//     in the "I signed this" box;
 //   · comments addressed by the post's signed source, never this page's.
 
 import type { Metadata } from 'next';
@@ -23,6 +24,7 @@ import { CommentList } from '@/components/CommentList';
 import { ReadingRail } from '@/components/ReadingRail';
 import { polis, isMissing, postHref, longDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
 import { renderMarkdown } from '@/lib/markdown';
+import { plainTerms } from '@/lib/terms';
 
 type Params = { path: string[] };
 
@@ -78,7 +80,6 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const i = all.findIndex((p) => p.path === post.path);
   const newer = i > 0 ? all[i - 1] : null;
   const older = i >= 0 && i < all.length - 1 ? all[i + 1] : null;
-  const notice = polis.licenseNotice(post);
   const short = post.version.replace(/^sha256:/, '');
 
   const minutes = readingTime(post.markdown);
@@ -103,16 +104,30 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <summary><h2>I signed this</h2><span>The details</span></summary>
           <p>The original is on {SITE_HOST}. Anyone can check that these are my words and that nothing has changed since.</p>
           <a className="btn" href={validateURL(post.source)}>Check it yourself</a>
+          {post.license && (
+            <>
+              <h3>What you can do with it</h3>
+              <p>
+                {plainTerms(post.license)}
+                {post.license.terms && <> <a href={post.license.terms}>Read the full terms</a></>}
+              </p>
+            </>
+          )}
           <dl>
             <dt>Written on</dt>
             <dd><a href={post.url}>{post.url.replace(/^https:\/\//, '')}</a></dd>
             <dt>Signed file</dt>
             <dd><a href={post.source}>{post.path}</a></dd>
+            {post.license?.profile && (
+              <>
+                <dt>Licence</dt>
+                <dd>{post.license.profile}</dd>
+              </>
+            )}
             <dt>Version</dt>
             <dd title={post.version}>sha256: {short.slice(0, 12)} … {short.slice(-6)}</dd>
           </dl>
         </details>
-        {notice && <p className="terms">{notice}</p>}
       </article>
 
       <section className="talk" aria-labelledby="talk">

@@ -33,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div>
             <span>Written and signed on <a href={SITE}>{SITE_HOST}</a></span>
             <nav aria-label="Footer">
+              <a href="https://www.linkedin.com/in/vdibart/">LinkedIn</a>
               <a href="/feed.xml">RSS</a>
               <a href="https://github.com/polis-sites/vdibart.com">Source on GitHub</a>
               <a href={`https://validate.polis.pub/?url=${encodeURIComponent(DISPLAY)}`}>Verify this site</a>
