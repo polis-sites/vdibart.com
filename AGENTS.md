@@ -16,6 +16,8 @@ explains polis and the whole SDK.
   `polisFetch`, so the webhook and the refresh route can expire them. A bare `fetch` of the polis site would never refresh.
 - **Hooks change what is shown, never what was signed.** `post.raw` and `post.source` stay the author's.
 - **No polis token in browser code**, and nothing from polis is ever served as script.
+- **One motif: the coral ribbon**, turning only at right angles, on flat colour with one ink line. No glow, no dark mode.
+- **The front page never waits on the network.** `lib/city.ts` times out and falls back; a stand-in city is never called live.
 - **The tutorial shows real files.** `tutorial/NN-*.md` pulls code in with `::file <path>`; if you rename a
   file, update the line, or the build fails.
 

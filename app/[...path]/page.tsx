@@ -20,7 +20,8 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { PolisComments } from '@polis-pub/next/comments';
 import { CommentList } from '@/components/CommentList';
-import { polis, postHref, formatDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
+import { ReadingRail } from '@/components/ReadingRail';
+import { polis, isMissing, postHref, longDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
 import { renderMarkdown } from '@/lib/markdown';
 
 type Params = { path: string[] };
@@ -38,8 +39,9 @@ async function load(params: Promise<Params>) {
   if (r.status === 308) permanentRedirect(r.location);
   try {
     return { post: await polis.getPost(r.post), canonical: r.canonical };
-  } catch {
-    notFound();
+  } catch (e) {
+    if (isMissing(e)) notFound();
+    throw e; // not answering isn't "no such post": the last good page stays
   }
 }
 
@@ -61,6 +63,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
+/** "hours", "five days", "three months": how far apart two posts are. */
+function apart(from: string, to: string): string {
+  const days = Math.round((Date.parse(to.slice(0, 10)) - Date.parse(from.slice(0, 10))) / 864e5);
+  const say = (n: number, unit: string) => `${['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n} ${unit}${n === 1 ? '' : 's'}`;
+  if (days < 1) return 'hours';
+  if (days < 14) return say(days, 'day');
+  return days < 60 ? say(Math.round(days / 7), 'week') : say(Math.round(days / 30.4), 'month');
+}
+
 export default async function PostPage({ params }: { params: Promise<Params> }) {
   const { post } = await load(params);
   const [html, all] = await Promise.all([renderMarkdown(post.markdown), polis.getPosts()]);
@@ -70,67 +81,57 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   const notice = polis.licenseNotice(post);
   const short = post.version.replace(/^sha256:/, '');
 
+  const minutes = readingTime(post.markdown);
+
   return (
-    <article className="post">
+    <>
       {post.license?.terms && <link rel="license" href={post.license.terms} />}
-      <header className="post-head">
-        <div className="crumbs">
-          <a href="/">writing</a>
-          <span>/</span>
-          <span>{post.published.slice(0, 10)}</span>
-        </div>
-        <h1>{post.title}</h1>
-        <div className="meta">
-          <span>{formatDate(post.published)}</span>
-          <span>{readingTime(post.markdown)} min read</span>
-          <span className="sig">● signed by {SITE_HOST}</span>
+      <header className="top">
+        <div>
+          <h1>{post.title}</h1>
+          <p>
+            <time dateTime={post.published}>{longDate(post.published, true)}</time>, {/^(8|11|18|8\d)$/.test(String(minutes)) ? 'an' : 'a'} {minutes}-minute read
+          </p>
         </div>
       </header>
 
-      <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <article className="body">
+        <ReadingRail />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
 
-      <aside className="provenance" aria-label="Where this post lives">
-        <div className="bar">Provenance</div>
-        <dl>
-          <dt>written on</dt>
-          <dd><a href={post.url}>{post.url.replace(/^https:\/\//, '')}</a></dd>
-          <dt>signed file</dt>
-          <dd><a href={post.source}>{post.path}</a></dd>
-          <dt>version</dt>
-          <dd title={post.version}>sha256:{short.slice(0, 12)}…{short.slice(-6)}</dd>
-          <dt>check it</dt>
-          <dd><a href={validateURL(post.source)}>validate.polis.pub ↗</a></dd>
-        </dl>
-        {notice && <div className="terms">{notice}</div>}
-      </aside>
+        <details className="signed">
+          <summary><h2>I signed this</h2><span>The details</span></summary>
+          <p>The original is on {SITE_HOST}. Anyone can check that these are my words and that nothing has changed since.</p>
+          <a className="btn" href={validateURL(post.source)}>Check it yourself</a>
+          <dl>
+            <dt>Written on</dt>
+            <dd><a href={post.url}>{post.url.replace(/^https:\/\//, '')}</a></dd>
+            <dt>Signed file</dt>
+            <dd><a href={post.source}>{post.path}</a></dd>
+            <dt>Version</dt>
+            <dd title={post.version}>sha256: {short.slice(0, 12)} … {short.slice(-6)}</dd>
+          </dl>
+        </details>
+        {notice && <p className="terms">{notice}</p>}
+      </article>
 
-      <section className="conversation" aria-label="Conversation">
-        <div className="section-head">
-          <h2>Conversation</h2>
-          <span className="eyebrow">reply from your own polis site</span>
+      <section className="talk" aria-labelledby="talk">
+        <div>
+          <h2 id="talk">Let’s start a conversation</h2>
+          <p>Your reply is published on your own polis site and shown here. It stays yours.</p>
+          <CommentList post={post} />
+          <PolisComments className="widget" author={SITE_HOST} post={post.source} />
+          <p className="elsewhere">
+            The whole conversation is also at <a href={post.url}>{SITE_HOST}</a>. No polis site yet?{' '}
+            <a href="https://polis.pub">Get one</a>.
+          </p>
         </div>
-        <CommentList post={post} />
-        <PolisComments className="widget" author={SITE_HOST} post={post.source} />
-        <p className="elsewhere">
-          Comments are published on each reader’s own polis site. The whole conversation is also at{' '}
-          <a href={post.url}>{SITE_HOST}</a>.
-        </p>
       </section>
 
-      <nav className="pager" aria-label="More writing">
-        {older && (
-          <a href={postHref(older)}>
-            <span className="eyebrow">← Older</span>
-            <span className="t">{older.title}</span>
-          </a>
-        )}
-        {newer && (
-          <a className="next" href={postHref(newer)}>
-            <span className="eyebrow">Newer →</span>
-            <span className="t">{newer.title}</span>
-          </a>
-        )}
+      <nav className="next" aria-label="More writing">
+        {newer && <div>Next, {apart(post.published, newer.published)} later<a href={postHref(newer)}>{newer.title}</a></div>}
+        {older && <div>Before this, {apart(older.published, post.published)} earlier<a href={postHref(older)}>{older.title}</a></div>}
       </nav>
-    </article>
+    </>
   );
 }

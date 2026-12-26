@@ -21,10 +21,29 @@ export const SITE_HOST = new URL(SITE).host;
  */
 const ourPath = (pagePath: string) => pagePath.replace(/\.html$/, '');
 
+/**
+ * polisFetch, asked again when a read fails in passing (no answer, 429, 5xx).
+ * One dropped read while the site builds would otherwise be kept as the page.
+ */
+const steadyFetch: typeof fetch = async (input, init) => {
+  for (let tries = 1; ; tries++) {
+    try {
+      const r = await polisFetch(input, init);
+      if (tries === 3 || (r.status !== 429 && r.status < 500)) return r;
+    } catch (e) {
+      if (tries === 3) throw e;
+    }
+    await new Promise((next) => setTimeout(next, 400 * tries));
+  }
+};
+
+/** Whether the polis site itself said a file isn't there, as opposed to not answering. */
+export const isMissing = (e: unknown) => e instanceof Error && /answered (404|410)$/.test(e.message);
+
 const options = {
   site: SITE,
   display: DISPLAY,
-  fetch: polisFetch,
+  fetch: steadyFetch,
   hooks: {
     // Each post's path here (see ourPath). polis.pub links to a post's
     // address; polis.route answers both forms with the post, no redirect.
@@ -59,7 +78,7 @@ export const polis = createPolis(options);
 export const getFollowing = () =>
   createPolis({
     ...options,
-    fetch: (input: RequestInfo | URL, init?: RequestInit) => polisFetch(input, { ...init, next: { revalidate: 3600 } }),
+    fetch: (input: RequestInfo | URL, init?: RequestInit) => steadyFetch(input, { ...init, next: { revalidate: 3600 } }),
   }).getFollowing();
 
 /** A post's path on this website. */
@@ -75,6 +94,13 @@ export function formatDate(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '';
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+/** "2026-03-03T20:10:50Z" → "3 March", or "3 March 2026" with the year. */
+export function longDate(iso: string, year = false): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: year ? 'numeric' : undefined, timeZone: 'UTC' });
 }
 
 /** The verification page for one of the site's files. */

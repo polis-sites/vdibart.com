@@ -29,8 +29,8 @@ npm run dev                   # http://localhost:3000
 
 To show your own polis site, change two settings in `.env.local`: `POLIS_SITE` to your site, and `POLIS_DISPLAY` to this
 website's address (`http://localhost:3000` while you're trying it). The posts, the tree, the network and the feed
-become yours. The name and the words around them are this site's design: change them in `app/layout.tsx` and
-`app/page.tsx`.
+become yours. The name and the words around them are this site's design: change them in `app/layout.tsx`,
+`app/page.tsx` and `lib/timeline.ts`, and the stand-in neighbours in `lib/city.ts`.
 
 ## What's where
 
@@ -39,7 +39,11 @@ become yours. The name and the words around them are this site's design: change 
 | `lib/polis.ts` | The polis reader every page uses, its hooks, URL helpers |
 | `lib/markdown.ts` | Markdown → HTML (this site's choice; the SDK has no renderer) |
 | `components/CommentList.tsx` | The comments already on a post (`polis.getComments`), sanitised |
-| `app/page.tsx` | The front page: posts by year |
+| `app/page.tsx` | The front page: the city, the posts by month, the neighbours |
+| `lib/timeline.ts` | Which posts are large, and the sentence each opens with |
+| `lib/city.ts` | The people the site follows and their newest posts, read every 15 minutes, with a fallback |
+| `lib/draw-city.ts`, `components/CityHero.tsx` | The city, drawn on a canvas, and driving through it |
+| `components/Ribbon.tsx`, `components/ReadingRail.tsx` | The ribbon that follows the reader |
 | `app/[...path]/page.tsx` | A post, at its address (`polis.route`), with the projection contract every post page carries |
 | `app/tree/page.tsx` | Everything the site publishes (`getIndex()`) |
 | `app/network/page.tsx` | The sites it follows (`getFollowing()`, `polis.at()`) |
