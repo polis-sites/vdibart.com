@@ -1,4 +1,4 @@
-import { CORAL, INK, SUN } from '@/lib/paint';
+import { CORAL, INK, SUN } from '@/lib/design/paint';
 
 /** The winged craft from above, pointing right, drawn around 0,0. */
 export function Craft() {

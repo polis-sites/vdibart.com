@@ -1,12 +1,12 @@
 'use client';
 
-// The hero: the words over the city (lib/draw-city.ts), and driving through it.
+// The hero: the words over the city (lib/design/draw-city.ts), and driving through it.
 // The names it draws are links in The neighbours, further down, so nothing here
 // is only in the picture.
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { shortName, type City, type Neighbour } from '@/lib/neighbour';
-import { startCity, type CityView, type Direction } from '@/lib/draw-city';
+import { startCity, type CityView, type Direction } from '@/lib/design/draw-city';
 
 const KEYS: Record<string, Direction> = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 const PAD: [Direction, string, string][] = [[[0, 1], 'Away', '↑'], [[-1, 0], 'Left', '←'], [[0, -1], 'Closer', '↓'], [[1, 0], 'Right', '→']];

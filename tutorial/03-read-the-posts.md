@@ -11,7 +11,7 @@ newest first: title, date, the post's page on the polis site (`url`), and its si
 A plain list of those is already a working blog. This site gives them a shape: grouped by month, with some posts
 large and some small. That's ordinary code over the same list:
 
-::file lib/timeline.ts
+::file lib/design/timeline.ts
 
 ::file app/page.tsx
 

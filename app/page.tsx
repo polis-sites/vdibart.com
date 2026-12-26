@@ -1,12 +1,12 @@
 // The front page: a city of the people this site follows, then every post,
 // newest first, along one ribbon.
-// Two reads: the posts, by month (lib/timeline.ts), and the city (lib/city.ts).
+// Two reads: the posts, by month (lib/design/timeline.ts), and the city (lib/city.ts).
 
 import { CityHero } from '@/components/CityHero';
 import { Neighbours } from '@/components/Neighbours';
 import { Timeline } from '@/components/Timeline';
 import { postHref, SITE, SITE_HOST } from '@/lib/polis';
-import { getTimeline } from '@/lib/timeline';
+import { getTimeline } from '@/lib/design/timeline';
 import { getCity } from '@/lib/city';
 
 // The webhook refreshes the posts. The city is other people's sites, which

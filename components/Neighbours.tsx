@@ -2,7 +2,7 @@
 
 import { shortName, type Neighbour } from '@/lib/neighbour';
 import { longDate } from '@/lib/polis';
-import { PAINT } from '@/lib/paint';
+import { PAINT } from '@/lib/design/paint';
 
 export function Neighbours({ sites }: { sites: Neighbour[] }) {
   return (

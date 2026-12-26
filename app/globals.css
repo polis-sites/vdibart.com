@@ -1,7 +1,7 @@
 /* vdibart.com: a sunny city, drawn with one ink line.
    Flat colour, one line weight, and one motif: the coral ribbon. It runs through the city in the hero, down the
    posts on the front page, and beside a post as it is read. It turns only at right angles.
-   lib/paint.ts has the colours the drawings use; these are the same ones. */
+   lib/design/paint.ts has the colours the drawings use; these are the same ones. */
 :root{
   --ink:#25215e; --ink-2:#4a4685; --sky:#a6dde8; --ground:#d6f1e9; --line:#8accc6;
   --coral:#ff6b4a; --sun:#ffd24a; --lilac:#bdb2f2; --peach:#ffc7a1; --white:#fffef9;

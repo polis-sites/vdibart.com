@@ -7,7 +7,7 @@
 // components/CityHero.tsx is the page around it: the words, the buttons and
 // the keys. World units: x runs left to right, z away from the reader, y up.
 
-import { shortName, type Neighbour } from './neighbour';
+import { shortName, type Neighbour } from '../neighbour';
 import { PAINT, INK, CORAL, SUN } from './paint';
 
 type Point = [x: number, y: number];

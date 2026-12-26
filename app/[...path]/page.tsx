@@ -17,53 +17,18 @@
 //     in the "I signed this" box;
 //   · comments addressed by the post's signed source, never this page's.
 
-import type { Metadata } from 'next';
-import { notFound, permanentRedirect } from 'next/navigation';
 import { PolisComments } from '@polis-pub/next/comments';
 import { CommentList } from '@/components/CommentList';
 import { ReadingRail } from '@/components/ReadingRail';
-import { polis, isMissing, postHref, longDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
+import { polis, postHref, longDate, readingTime, validateURL, SITE_HOST } from '@/lib/polis';
 import { renderMarkdown } from '@/lib/markdown';
+import { loadPost, postMetadata, postParams, type PostParams } from '@/lib/post';
 import { plainTerms } from '@/lib/terms';
-
-type Params = { path: string[] };
 
 // Every post is built ahead of time, at its path; the webhook refreshes one
 // when it changes.
-export async function generateStaticParams(): Promise<Params[]> {
-  return (await polis.getPosts()).map((p) => ({ path: postHref(p).split('/').filter(Boolean) }));
-}
-
-async function load(params: Promise<Params>) {
-  const { path } = await params;
-  const r = await polis.route('/' + path.join('/'));
-  if (!r) notFound();
-  if (r.status === 308) permanentRedirect(r.location);
-  try {
-    return { post: await polis.getPost(r.post), canonical: r.canonical };
-  } catch (e) {
-    if (isMissing(e)) notFound();
-    throw e; // not answering isn't "no such post": the last good page stays
-  }
-}
-
-/** The crawler signal from the post's own terms: AIPREF's two keys, as stated. */
-function contentUsage(license: Record<string, string> | null): string | undefined {
-  if (!license) return undefined;
-  const parts = (['train-ai', 'search'] as const).filter((k) => license[k]).map((k) => `${k}=${license[k]}`);
-  return parts.length ? parts.join(', ') : undefined;
-}
-
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { post, canonical } = await load(params);
-  const usage = contentUsage(post.license);
-  return {
-    title: post.title,
-    // Page metadata replaces the layout's alternates, so the feed is named again.
-    alternates: { canonical, types: { 'application/atom+xml': '/feed.xml' } },
-    other: usage ? { 'content-usage': usage } : undefined,
-  };
-}
+export const generateStaticParams = postParams;
+export const generateMetadata = postMetadata;
 
 /** "hours", "five days", "three months": how far apart two posts are. */
 function apart(from: string, to: string): string {
@@ -74,8 +39,8 @@ function apart(from: string, to: string): string {
   return days < 60 ? say(Math.round(days / 7), 'week') : say(Math.round(days / 30.4), 'month');
 }
 
-export default async function PostPage({ params }: { params: Promise<Params> }) {
-  const { post } = await load(params);
+export default async function PostPage({ params }: { params: Promise<PostParams> }) {
+  const { post } = await loadPost(params);
   const [html, all] = await Promise.all([renderMarkdown(post.markdown), polis.getPosts()]);
   const i = all.findIndex((p) => p.path === post.path);
   const newer = i > 0 ? all[i - 1] : null;

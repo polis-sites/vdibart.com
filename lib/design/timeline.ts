@@ -3,7 +3,7 @@
 // party are a single stop. Edit it to give your own posts a shape.
 
 import type { PostSummary } from '@polis-pub/sdk';
-import { polis, isMissing } from './polis';
+import { polis, isMissing } from '../polis';
 
 export type Stop = { kind: 'post'; post: PostSummary; line?: string } | { kind: 'party'; posts: PostSummary[] };
 export type Month = { name: string; stops: Stop[] };

@@ -5,7 +5,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Craft } from './Craft';
-import { CORAL, INK } from '@/lib/paint';
+import { CORAL, INK } from '@/lib/design/paint';
 
 type Point = [x: number, y: number];
 

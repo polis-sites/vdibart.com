@@ -2,7 +2,7 @@
 
 import { Ribbon } from './Ribbon';
 import { postHref, longDate } from '@/lib/polis';
-import type { Month, Stop } from '@/lib/timeline';
+import type { Month, Stop } from '@/lib/design/timeline';
 
 const STEP = [0, 2, 1, 3]; // how far in each month sits; the oldest comes back to the edge
 const BALLOONS = ['#ff6b4a', '#a6dde8', '#fffef9', '#bdb2f2'];
