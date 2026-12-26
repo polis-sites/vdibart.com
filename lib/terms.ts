@@ -11,7 +11,14 @@ const WORDS: Record<string, Record<string, string>> = {
   attribution: { required: 'If you use it, credit me.' },
 };
 
+// Allowing search allows the models search itself runs on (AIPREF's own
+// definition), so a "no" to training has to say so.
+const EXCEPT_SEARCH = 'Please don’t train AI on it, except the models a search engine needs to list it and link back.';
+
 export function plainTerms(license: License | null): string {
   if (!license) return '';
-  return Object.keys(WORDS).map((k) => WORDS[k][license[k]]).filter(Boolean).join(' ');
+  return Object.keys(WORDS)
+    .map((k) => (k === 'train-ai' && license[k] === 'n' && license.search === 'y' ? EXCEPT_SEARCH : WORDS[k][license[k]]))
+    .filter(Boolean)
+    .join(' ');
 }
