@@ -24,14 +24,14 @@ export default async function Lesson({ params }: { params: Promise<{ step: strin
 
   return (
     <article className="page lesson">
-      <header className="page-head">
+      <header className="post-head">
         <div className="crumbs">
           <a href="/build">how it’s built</a>
           <span>/</span>
           <span>step {String(index + 1).padStart(2, '0')} of {STEPS.length}</span>
         </div>
         <h1>{step.title}</h1>
-        <p>{step.summary}</p>
+        <div className="meta"><span>{step.summary}</span></div>
       </header>
       <div className="prose">
         {parts.map((p, i) =>
@@ -51,13 +51,13 @@ export default async function Lesson({ params }: { params: Promise<{ step: strin
       <nav className="pager" aria-label="Steps">
         {prev && (
           <a href={`/build/${prev.slug}`}>
-            <span className="eyebrow">Back to step {index}</span>
+            <span className="eyebrow">← Step {String(index).padStart(2, '0')}</span>
             <span className="t">{prev.title}</span>
           </a>
         )}
         {next && (
           <a className="next" href={`/build/${next.slug}`}>
-            <span className="eyebrow">On to step {index + 2}</span>
+            <span className="eyebrow">Step {String(index + 2).padStart(2, '0')} →</span>
             <span className="t">{next.title}</span>
           </a>
         )}

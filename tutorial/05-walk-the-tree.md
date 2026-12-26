@@ -40,9 +40,3 @@ the same, because your webhook announces posts, not follows: that's the small `g
 ::file app/tree/page.tsx
 
 ::file app/network/page.tsx
-
-The front page's city is the same follow list, drawn: each building is someone this site follows, with the newest
-thing they wrote. Asking every site in turn would be slow, so it asks polis's discovery service, which already knows
-who posted last. Other people's servers can be slow or down, so there is always something to fall back on:
-
-::file lib/city.ts
